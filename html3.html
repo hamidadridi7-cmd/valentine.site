@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Are You Sure...</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:black;
+  font-family:Courier New;
+  color:red;
+}
+
+/* الكارت */
+.card{
+  background:#111;
+  padding:30px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 0 25px red;
+  width:300px;
+}
+
+img{
+  width:230px;
+  border-radius:10px;
+  filter:grayscale(100%);
+}
+
+h2{
+  margin-top:20px;
+  animation:glitch 1s infinite;
+}
+
+@keyframes glitch{
+  0%{text-shadow:2px 0 red;}
+  50%{text-shadow:-2px 0 white;}
+  100%{text-shadow:2px 0 red;}
+}
+
+button{
+  padding:10px 25px;
+  font-size:18px;
+  margin:10px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+#yesBtn{
+  background:red;
+  color:white;
+}
+
+#noBtn{
+  background:#444;
+  color:white;
+}
+
+/* الصورة الثانية */
+#scaryImage{
+  display:none;
+  animation:fade 1s;
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<img id="firstImage"
+src="c:\Users\Lenovo IdeaPad 1i\Downloads\sticker gif discord _ Sonic Exe Freaky GIF - Sonic exe Freaky Sonic the hedgehog - Descobrir e.gif">
+
+<img id="scaryImage"
+src="c:\Users\Lenovo IdeaPad 1i\Downloads\télécharger.gif">
+
+<h2 id="question">Will you be my valentine?</h2>
+
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+
+</div>
+
+<audio id="sound">
+<source src="https://www.myinstants.com/media/sounds/vine-boom.mp3">
+</audio>
+
+<script>
+
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let firstImage = document.getElementById("firstImage");
+let scaryImage = document.getElementById("scaryImage");
+let question = document.getElementById("question");
+let sound = document.getElementById("sound");
+
+let texts = [
+  "Don't leave...",
+  "You can't escape...",
+  "Wrong choice...",
+  "Say YES...",
+  "yes ya shaytaa...",
+  "ya kalba yes ..",
+  "y shahdd yess enzli..."
+];
+
+let i = 0;
+let size = 18;
+
+/* زر NO يهرب */
+noBtn.addEventListener("mouseover", () => {
+
+  question.textContent = texts[i];
+  i = (i + 1) % texts.length;
+
+  size += 4;
+  yesBtn.style.fontSize = size + "px";
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random()*80 + "%";
+  noBtn.style.top = Math.random()*80 + "%";
+});
+
+/* الضغط على YES */
+yesBtn.addEventListener("click", () => {
+
+  firstImage.style.display = "none";
+  scaryImage.style.display = "block";
+
+  question.textContent = "Too late... 👁";
+
+  sound.play();
+});
+
+</script>
+
+</body>
+</html>
